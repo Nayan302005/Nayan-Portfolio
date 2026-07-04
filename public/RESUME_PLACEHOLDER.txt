@@ -1,0 +1,7 @@
+Replace this file with your actual resume, saved as exactly:
+
+  public/resume.pdf
+
+The "Download Resume" buttons in the navbar and hero already link to /resume.pdf,
+so once you drop your real file in here (same filename), the download will work
+with no code changes.
