@@ -43,13 +43,6 @@ export const aboutCards = [
   },
 ]
 
-export const stats = [
-  { value: 6, suffix: '+', label: 'Projects' },
-  { value: 5, suffix: '+', label: 'Tools & Technologies' },
-  { value: 3, suffix: '', label: 'Certifications' },
-  { value: 100, suffix: '%', label: 'Data Driven' },
-]
-
 export type SkillCategory = {
   title: string
   icon: 'code' | 'library' | 'chart' | 'database' | 'brain'
@@ -94,7 +87,7 @@ export const skillCategories: SkillCategory[] = [
   
 ]
 
-export type ProjectStack = 'MySQL' | 'Python' | 'Power BI' 
+export type ProjectStack = 'MySQL' | 'Python' | 'Power BI'  | 'SQLite'
 
 export type Project = {
   title: string
@@ -157,9 +150,25 @@ export const projects: Project[] = [
     stack: ['Python'],
     github: 'https://github.com/Nayan302005/Deloitte-Business-Analysis',
   },
+  {
+    title: 'Human Decision Fatigue Analytics System',
+    description:
+      'An end-to-end behavioral data analytics project built with Python to investigate how sleep, stress, workload, screen time, and daily decision patterns relate to decision fatigue, accuracy, concentration, and productivity. The project includes data-quality validation, feature engineering, exploratory analysis, and a custom Productivity Risk Scoring System.',
+    impact: 'Transforms behavioral data into actionable productivity insights, helping identify patterns associated with cognitive fatigue and individuals at higher productivity risk. The analysis can support better scheduling of critical meetings, complex tasks, and high-impact decisions around periods associated with stronger decision accuracy.',
+    stack: ['Python'],
+    github: 'https://github.com/Nayan302005/Human-Decision-Fatigue-Analysis',
+  },
+  {
+    title: 'Engineering Review Analysis',
+    description:
+      'An end-to-end engineering review automation and analytics solution that uses Python to extract, clean, classify, and transform PDF review annotations into structured CRS-style Excel reports. The processed data is stored in a relational SQLite database and connected to Power BI for interactive engineering review analytics.',
+    impact: 'Transforms a repetitive manual review process into an automated data pipeline, reducing manual data entry and the risk of missed, duplicated, or inconsistently categorized comments. It also enables centralized tracking and analysis of review status, comment types, reviewer activity, and document-level trends.',
+    stack: ['Python', 'Power BI', 'SQLite'],
+    github: 'https://github.com/Nayan302005/Engineering-Review-Analysis',
+  },
 ]
 
-export const projectFilters: Array<ProjectStack | 'All'> = ['All', 'MySQL', 'Python', 'Power BI']
+export const projectFilters: Array<ProjectStack | 'All'> = ['All', 'MySQL', 'Python', 'Power BI', 'SQLite']
 
 export type EducationItem = {
   course: string
@@ -200,26 +209,36 @@ export type ExperienceItem = {
   role: string
   org: string
   period: string
-  type: 'Internship' 
+  type: 'Internship'
   points: string[]
+  github: string[]
+  certificate: string
+  logo: string
 }
 
 export const experience: ExperienceItem[] = [
-  {
-    role: 'Data Analyst Intern',
-    org: 'Fresher | Data Analysis Projects',
-    period: '2025 – Present',
-    type: 'Internship',
-    points: [
-      'Developed interactive Power BI dashboards to monitor KPIs, revenue, sales, and customer performance',
-      'Performed data analysis using Python (Pandas, NumPy, Matplotlib, Seaborn) and SQL',
-      'Built business analytics projects based on real-world datasets from IBM, Deloitte, and Linde.',
-      'Applied data cleaning, visualization, and storytelling techniques to generate actionable business insights.'
-    ],
-  },
- 
-]
+ {
+  role: 'Linde Engineering',
+  org: 'Data Analyst Intern',
+  period: '08/07/2026 – 06/08/2026',
+  type: 'Internship',
 
+  points: [
+    'Automated PDF annotation extraction using Python and PyMuPDF, converting engineering review comments into structured, analysis-ready data.',
+    'Generated standardized CRS Excel reports automatically using OpenPyXL, reducing repetitive manual data entry and formatting work.',
+    'Designed a relational SQLite database to centrally manage external comments, vendor replies, counter-replies, and review status.',
+    'Built an interactive Power BI dashboard to track comment types, Open/Closed status, reviewer activity, and document-level review trends.',
+  ],
+
+  github: [
+    'https://github.com/Nayan302005/Engineering-Review-Analysis',
+  ],
+
+  certificate: '/certificates/Internship_Completion_Certificate_of_Nayan_Dave.pdf',
+
+  logo: '/logo/Linde_plc_logo.png',
+},
+]
 export const footerLinks = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
